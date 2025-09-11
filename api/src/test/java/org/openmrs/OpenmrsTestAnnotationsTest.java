@@ -34,7 +34,7 @@ public class OpenmrsTestAnnotationsTest extends BaseContextSensitiveTest {
 		// make sure we have some data from the EXAMPLE_XML_DATASET_PACKAGE_PATH
 		assertTrue(Context.getEncounterService().getAllEncounterTypes().size() > 0);
 		// make sure we have the data from the INITIAL_DATA_SET_XML_FILENAME
-		Context.authenticate("admin", "test");
+		Context.authenticate(getCredentials());
 		
 		// this is put here for the next test method to check that authentication is
 		// not happening when told not to

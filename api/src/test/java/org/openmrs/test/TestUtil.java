@@ -28,6 +28,8 @@ import org.openmrs.BaseOpenmrsObject;
 import org.openmrs.GlobalProperty;
 import org.openmrs.api.context.Context;
 import org.openmrs.util.OpenmrsUtil;
+import org.openmrs.api.context.Credentials;
+import org.openmrs.api.context.UsernamePasswordCredentials;
 
 /**
  * Methods use by the Openmrs tests
@@ -228,5 +230,38 @@ public class TestUtil {
 	 */
 	public static Date createDateTime(String dateTimeString) throws ParseException {
 		return DateUtils.parseDate(dateTimeString, "yyyy-MM-dd hh:mm:ss.SSS", "yyyy-MM-dd hh:mm:ss", "yyyy-MM-dd");
+	}
+	
+	/**
+	 * Authenticate as admin user using standard test credentials
+	 */
+	public static void authenticateAsAdmin() {
+		Context.authenticate(new UsernamePasswordCredentials("admin", "test"));
+	}
+	
+	/**
+	 * Authenticate with custom credentials
+	 * @param username the username to authenticate with
+	 * @param password the password to authenticate with
+	 */
+	public static void authenticateAsUser(String username, String password) {
+		Context.authenticate(new UsernamePasswordCredentials(username, password));
+	}
+	
+	/**
+	 * Logout current user and authenticate with new credentials
+	 * @param credentials the credentials to authenticate with
+	 */
+	public static void logoutAndAuthenticate(Credentials credentials) {
+		Context.logout();
+		Context.authenticate(credentials);
+	}
+	
+	/**
+	 * Logout current user and authenticate as admin
+	 */
+	public static void logoutAndAuthenticateAsAdmin() {
+		Context.logout();
+		authenticateAsAdmin();
 	}
 }

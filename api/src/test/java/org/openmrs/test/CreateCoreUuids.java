@@ -33,7 +33,7 @@ public class CreateCoreUuids extends BaseContextSensitiveTest {
 	//@Test
 	@SkipBaseSetup
 	public void getUUIDs() throws Exception {
-		Context.authenticate("admin", "test");
+		Context.authenticate(getCredentials());
 		System.out.println("db: " + OpenmrsConstants.DATABASE_NAME);
 		
 		Map<String, List<? extends OpenmrsMetadata>> coremetadatas = new LinkedHashMap<>();
