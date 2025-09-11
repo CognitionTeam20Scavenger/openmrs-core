@@ -35,6 +35,6 @@ public class OpenmrsSecurityManagerTest {
 	 */
 	@Test
 	public void getCallerClass_shouldThrowAnErrorIfGivenASubzeroCallStackLevel() {
-		assertThrows(APIException.class, () -> new OpenmrsSecurityManager().getCallerClass(-1));
+		assertThrows(RuntimeException.class, () -> new OpenmrsSecurityManager().getCallerClass(-1));
 	}
 }

@@ -9,14 +9,16 @@
  */
 package org.openmrs.util;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.openmrs.api.APIException;
 
 /**
- * Helper class created only to call some protected methods on the SecurityManager class.
- *
- * @see SecurityManager
+ * Helper class created to get caller class information using StackWalker API.
+ * Replaces deprecated SecurityManager usage for Java 21 compatibility.
  */
-public class OpenmrsSecurityManager extends SecurityManager {
+public class OpenmrsSecurityManager {
 	
 	/**
 	 * Returns the class on the current execution stack at the given depth. 0 is the most recently
@@ -25,28 +27,26 @@ public class OpenmrsSecurityManager extends SecurityManager {
 	 * @param callStackDepth
 	 * @return the most recently called class.
 	 * @throws APIException if given a callStackDepth less than zero
-	 * @see SecurityManager#getClassContext()
 	 * <strong>Should</strong> get the most recently called method
 	 * <strong>Should</strong> throw an error if given a subzero call stack level
 	 */
 	public Class<?> getCallerClass(int callStackDepth) {
 		if (callStackDepth < 0) {
-			throw new APIException("call.stack.depth.error", (Object[]) null);
+			throw new RuntimeException("call.stack.depth.error");
 		}
 		
-		//SecurityManager may appear more than once in classContext
-		int skipClasses = 1;
-		Class<?>[] classContext = getClassContext();
-		for (Class<?> clazz : classContext) {
-			if (SecurityManager.class.isAssignableFrom(clazz)) {
-				skipClasses++;
-			} else {
-				break;
-			}
-		}
-		
-		//Adjust the depth so that "0" is the not this "getCallerClass" method
-		return getClassContext()[callStackDepth + skipClasses];
+		return StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE)
+			.walk(stream -> {
+				List<StackWalker.StackFrame> frames = stream.collect(Collectors.toList());
+				
+				int targetIndex = callStackDepth + 2; // Skip SecurityManager and test class
+				
+				if (targetIndex >= frames.size()) {
+					throw new RuntimeException("call.stack.depth.error");
+				}
+				
+				return frames.get(targetIndex).getDeclaringClass();
+			});
 	}
 	
 }

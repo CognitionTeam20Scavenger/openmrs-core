@@ -453,8 +453,8 @@ public class OpenmrsClassLoader extends URLClassLoader {
 						continue;
 					}
 					
-					log.info("onShutdown Stopping thread: {}", thread.getName());
-					thread.stop();
+				log.info("onShutdown Interrupting thread: {}", thread.getName());
+				thread.interrupt();
 				}
 				catch (Exception ex) {
 					log.error(ex.getMessage(), ex);
