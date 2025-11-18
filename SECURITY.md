@@ -1,5 +1,5 @@
-# Security Policy
+# Política de Seguridad
 
-## Reporting a Vulnerability
+## Reportando una Vulnerabilidad
 
-Please report security issues to <security@openmrs.org>
+Por favor reporte problemas de seguridad a <security@openmrs.org>

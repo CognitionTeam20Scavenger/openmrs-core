@@ -1,59 +1,59 @@
-# Creating Liquibase snapshots for OpenMRS
-This document explains why Liquibase snapshots are introduced to OpenMRS and how versioning of database changes is 
-affected by snapshots. It also contains instructions for creating new Liquibase snapshots, running them from the 
-console and adding them to the OpenMRS code base.
+# Creando instantáneas de Liquibase para OpenMRS
+Este documento explica por qué se introducen las instantáneas de Liquibase en OpenMRS y cómo el versionado de cambios de base de datos se 
+ve afectado por las instantáneas. También contiene instrucciones para crear nuevas instantáneas de Liquibase, ejecutarlas desde la 
+consola y agregarlas a la base de código de OpenMRS.
 
-## Why Liquibase snapshots?
-OpenMRS uses [Liquibase](http://www.liquibase.org/index.html) to evolve its database model. The respective change sets 
-have grown in the course of time and contain unneeded changes. E.g. there are tables or columns that are created, 
-modified and eventually deleted as they are no longer used.
+## ¿Por qué instantáneas de Liquibase?
+OpenMRS usa [Liquibase](http://www.liquibase.org/index.html) para evolucionar su modelo de base de datos. Los conjuntos de cambios respectivos 
+han crecido con el tiempo y contienen cambios innecesarios. Por ejemplo, hay tablas o columnas que se crean, 
+modifican y finalmente se eliminan ya que ya no se usan.
 
-Large and partly outdated Liquibase change sets affect OpenMRS in two ways:
+Los conjuntos de cambios de Liquibase grandes y parcialmente obsoletos afectan a OpenMRS de dos maneras:
 
-* Unneeded changes slow down the initialisation of OpenMRS
-* Liquibase change sets are hard to read and understand as they contain unused code.
+* Los cambios innecesarios ralentizan la inicialización de OpenMRS
+* Los conjuntos de cambios de Liquibase son difíciles de leer y entender ya que contienen código no utilizado.
 
-An alternative model is based on snapshots where historic change sets are consolidated into smaller change sets.
+Un modelo alternativo se basa en instantáneas donde los conjuntos de cambios históricos se consolidan en conjuntos de cambios más pequeños.
 
-## Folder structure and naming conventions
-This section describes the folder structure and naming conventions used for Liquibase snapshots and updates.
+## Estructura de carpetas y convenciones de nomenclatura
+Esta sección describe la estructura de carpetas y las convenciones de nomenclatura utilizadas para las instantáneas y actualizaciones de Liquibase.
 
-**Before** the introduction of snapshots, all Liquibase change log files were located in the resources folder 
-of `openmrs-api`:
+**Antes** de la introducción de instantáneas, todos los archivos de registro de cambios de Liquibase se ubicaban en la carpeta de recursos 
+de `openmrs-api`:
 
 * `openmrs-core/api/src/main/resources`
 
-**Since** the introduction of snapshots, the respective change log files are no longer stored in 
+**Desde** la introducción de instantáneas, los archivos de registro de cambios respectivos ya no se almacenan en 
 `openmrs-core/api/src/main/resources` 
-but in the following subfolders:
+sino en las siguientes subcarpetas:
 
-*  `openmrs-core/api/src/main/resources/org/openmrs/liquibase/snapshots` contains all Liquibase snapshot files.
+*  `openmrs-core/api/src/main/resources/org/openmrs/liquibase/snapshots` contiene todos los archivos de instantáneas de Liquibase.
 
-*  `openmrs-core/api/src/main/resources/org/openmrs/liquibase/updates` contains all Liquibase update files.
+*  `openmrs-core/api/src/main/resources/org/openmrs/liquibase/updates` contiene todos los archivos de actualización de Liquibase.
 
-Version numbers are part of the change log file name: 
+Los números de versión son parte del nombre del archivo de registro de cambios: 
 
 * `liquibase-update-to-latest-2.1.x.xml`.
 
-## Versioning of database changes with snapshots
-This section compares Liquibase files before and after the introduction of Liquibase snapshots.
+## Versionado de cambios de base de datos con instantáneas
+Esta sección compara los archivos de Liquibase antes y después de la introducción de instantáneas de Liquibase.
 
-### Change sets in [OpenMRS 2.1.x](https://github.com/openmrs/openmrs-core/tree/2.1.x/api/src/main/resources)
-OpenMRS 2.1.x is the **last version that contains the full history** of database changes. The respective Liquibase 
-files are:
+### Conjuntos de cambios en [OpenMRS 2.1.x](https://github.com/openmrs/openmrs-core/tree/2.1.x/api/src/main/resources)
+OpenMRS 2.1.x es la **última versión que contiene el historial completo** de cambios de base de datos. Los archivos de Liquibase 
+respectivos son:
 
-* `org/openmrs/liquibase/snapshots/schema-only/liquibase-schema-only-1.9.x.xml` defines the OpenMRS schema
+* `org/openmrs/liquibase/snapshots/schema-only/liquibase-schema-only-1.9.x.xml` define el esquema de OpenMRS
 
-* `org/openmrs/liquibase/snapshots/core-data/liquibase-core-data-1.9.x.xml` defines core data for OpenMRS
+* `org/openmrs/liquibase/snapshots/core-data/liquibase-core-data-1.9.x.xml` define los datos principales para OpenMRS
 
-* `org/openmrs/liquibase/updates/liquibase-update-to-latest-1.9.x/.xml` is an empty change log that was added so that 
-change log version also comes with an update file
+* `org/openmrs/liquibase/updates/liquibase-update-to-latest-1.9.x/.xml` es un registro de cambios vacío que se agregó para que 
+la versión del registro de cambios también venga con un archivo de actualización
 
-* `org/openmrs/liquibase/updates/liquibase-update-to-latest-2.0.x/.xml` contains all database changes introduced 
-**until** OpenMRS 2.0, some changes go back to 2009
+* `org/openmrs/liquibase/updates/liquibase-update-to-latest-2.0.x/.xml` contiene todos los cambios de base de datos introducidos 
+**hasta** OpenMRS 2.0, algunos cambios se remontan a 2009
 
-* `org/openmrs/liquibase/updates/liquibase-update-to-latest-2.1.x.xml` contains all database changes introduced 
-**since** OpenMRS 2.0
+* `org/openmrs/liquibase/updates/liquibase-update-to-latest-2.1.x.xml` contiene todos los cambios de base de datos introducidos 
+**desde** OpenMRS 2.0
 
 ### Change sets in OpenMRS 2.2.x
 OpenMRS 2.2.x is the **first version using Liquibase snapshots**. Please note that this version did not exist at the 
