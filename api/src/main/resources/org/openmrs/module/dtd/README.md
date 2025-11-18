@@ -1,14 +1,14 @@
-# Module config.xml DTDs
+# DTDs de config.xml de Módulos
 
-This directory contains the XML doctype definitions for the various versions of `config.xml`.
+Este directorio contiene las definiciones de tipo de documento XML para las diversas versiones de `config.xml`.
 
-More details on the specific elements and the version history can be found here
+Más detalles sobre los elementos específicos y el historial de versiones se pueden encontrar aquí
 
 https://wiki.openmrs.org/display/docs/Module+Config+File
 
-## Usage
-These DTD files should be added to the start of a `config.xml` so your IDE can support you with code completion/validation of
-your config. Like so
+## Uso
+Estos archivos DTD deben agregarse al inicio de un `config.xml` para que su IDE pueda ayudarlo con la finalización/validación de código de
+su configuración. Así
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -19,9 +19,9 @@ your config. Like so
 </module>
 ```
 
-## Public availability/Build
+## Disponibilidad pública/Compilación
 
-The DTD files from this folder are synced daily to `http://resources.openmrs.org/doctype/config-x.x.dtd`
+Los archivos DTD de esta carpeta se sincronizan diariamente a `http://resources.openmrs.org/doctype/config-x.x.dtd`
 
-via our bamboo CI server and build
+a través de nuestro servidor CI bamboo y compilación
 https://ci.openmrs.org/browse/DOC-DOC

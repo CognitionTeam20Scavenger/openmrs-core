@@ -1,1 +1,1 @@
-This folder is the target folder for generating Liquibase snapshots.
+Esta carpeta es la carpeta de destino para generar instantáneas de Liquibase.
